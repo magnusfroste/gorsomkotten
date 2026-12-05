@@ -1,0 +1,11 @@
+{
+  "name": "Gör som Kotten – rörelselek",
+  "short_name": "Gör som Kotten",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6ec",
+  "theme_color": "#2f7d4f",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

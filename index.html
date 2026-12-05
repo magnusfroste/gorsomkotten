@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- On skolappar.org Kotten, Skolappar's home button, floats at the top left: the 80 × 80 px there stay empty (style.css, .bar). -->
+  <title>Gör som Kotten – rörelselek</title>
+  <meta name="description" content="Rörelselek för förskolan: Kotten visar och säger en rörelse – hoppa, stå på ett ben, smyg som en mus – och barnet gör den. Räkna tillsammans och lek Kotten säger.">
+  <meta name="theme-color" content="#2f7d4f">
+  <meta name="skolappar:version" content="1.0.0">
+  <meta name="skolappar:updated" content="2026-12-05">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <!-- Skolappar's snippet: anonymous counts of how the app is used, for its maker. Remove the line to opt out. -->
+  <script src="https://www.skolappar.org/kotten.js" defer></script>
+</head>
+<body>
+  <main id="app" class="app">
+    <header class="bar">
+      <div class="steps" id="steps" role="progressbar" aria-label="Hur långt du har kommit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"></div>
+      <button class="icon-button" id="home" type="button" aria-label="Till början" hidden>🏠</button>
+      <button class="icon-button" id="sound" type="button" aria-label="Ljud på" aria-pressed="true">🔊</button>
+    </header>
+
+    <!-- Start: two games, each a big picture. Nothing to read for the child. -->
+    <section class="screen" id="start">
+      <img class="kotten-start" src="bilder/kotten-hej.svg" alt="Kotten vinkar">
+      <h1>Gör som Kotten</h1>
+      <div class="modes">
+        <button class="mode" id="play-move" type="button" aria-label="Rörelselek: gör som Kotten säger">
+          <img src="bilder/hoppa.svg" alt="">
+          <span>Rörelselek</span>
+        </button>
+        <button class="mode mode-simon" id="play-simon" type="button" aria-label="Kotten säger: en lyssnalek">
+          <span class="mode-pics"><img src="bilder/kotten-granskar.svg" alt=""><span class="ear" aria-hidden="true">👂</span></span>
+          <span>Kotten säger</span>
+        </button>
+      </div>
+      <p class="space-note"><b>Till dig som är vuxen:</b> gör plats på golvet innan ni börjar – flytta undan stolar och leksaker, och lek gärna barfota eller i halkfria strumpor.</p>
+      <details class="adult">
+        <summary>För dig som är vuxen</summary>
+        <p><b>Vad barnet övar (Lpfö 18):</b> förskolan ska ge barnet förutsättningar att utveckla ”motorik, koordinationsförmåga och kroppsuppfattning samt förståelse för vikten av att värna om sin hälsa och sitt välbefinnande” – här genom rörelse och lek, och en lugn stund med djupa andetag på slutet. När Kotten räknar hopp, stampningar och klapp övar barnet räkneord och ”grundläggande egenskaper hos mängder, antal, ordning och talbegrepp”. I Kotten säger övar barnet att lyssna, vänta på sin tur i leken och följa en instruktion.</p>
+        <p><b>Så går det till:</b> Kotten visar en rörelse med en bild och säger den. Barnet gör rörelsen i rummet – och barnet eller du trycker på Klar. Fem rörelser blir en runda, och sist andas ni lugnt tillsammans. I Kotten säger gör barnet bara rörelsen när Kotten säger ”Kotten säger …”, annars står barnet still, och sedan trycker ni på bilden för det barnet gjorde.</p>
+        <p><b>Prata om det tillsammans:</b></p>
+        <ul>
+          <li>Gör rörelserna med barnet och räkna högt: ”Hur många hopp blev det? Kan du hoppa ett till?”</li>
+          <li>Prata om kroppen: ”Var i kroppen känns det när du står på ett ben? Hur låter en elefant – och en mus?”</li>
+          <li>Efter andningen: ”Hur känns kroppen nu? Är hjärtat snabbt eller lugnt?”</li>
+        </ul>
+        <p><b>Säkerhet:</b> rörelserna är enkla och gjorda för ett vanligt rum, men se till att det finns plats runt barnet och att golvet inte är halt. Snurra sakta. Appen använder inte kamera eller mikrofon.</p>
+        <p><b>Inget sparas</b> utom hur långt barnet har kommit, och det bara på den här enheten. Inga konton, ingen reklam, inga uppgifter om barn.</p>
+        <p><span id="attribution">Voice: OmniVoice (k2-fsa, CC BY-NC). Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Rights Reserved.</span></p>
+        <p><b>Bilder:</b> Kotten från skolappar.org; övriga bilder ritade med Shipholm.</p>
+      </details>
+      <p class="version" id="version"></p>
+      <p class="version">Röst: OmniVoice · CC BY-NC</p>
+    </section>
+
+    <!-- The movement game: a picture of the movement, Kotten, counting, and Klar -->
+    <section class="screen" id="move" hidden>
+      <div class="play">
+        <div class="card">
+          <img class="move-pic" id="move-pic" src="" alt="">
+          <img class="kotten-side" id="move-kotten" src="bilder/kotten-hej.svg" alt="Kotten">
+        </div>
+        <div class="controls">
+          <p class="caption"><span id="move-name"></span>
+            <button class="icon-button" id="move-say" type="button" aria-label="Säg igen">🗣️</button></p>
+          <div class="count" id="count" aria-live="polite"></div>
+          <button class="done-button" id="klar" type="button" aria-label="Klar! Jag har gjort det">✓ Klar!</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kotten säger: listen, do it or stand still, then tap what you did -->
+    <section class="screen" id="simon" hidden>
+      <div class="play">
+        <div class="card simon-card">
+          <img class="kotten-big" id="simon-kotten" src="bilder/kotten-hej.svg" alt="Kotten">
+          <div class="bubble" id="bubble">
+            <p class="cue" id="cue" hidden></p>
+            <img class="bubble-pic" id="simon-pic" src="" alt="">
+          </div>
+        </div>
+        <div class="controls">
+          <p class="caption"><span id="simon-name">Lyssna på Kotten</span>
+            <button class="icon-button" id="simon-say" type="button" aria-label="Säg igen">🗣️</button></p>
+          <div class="choices">
+            <button class="choice" id="did" type="button" aria-label="Jag gjorde det"><img id="did-pic" src="" alt=""><span>Jag gjorde det</span></button>
+            <button class="choice" id="still" type="button" aria-label="Jag stod still"><img src="bilder/still.svg" alt=""><span>Jag stod still</span></button>
+          </div>
+          <p class="feedback" id="feedback" aria-live="assertive"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- The calm finish: breathe in and out with a circle that grows and shrinks -->
+    <section class="screen" id="rest" hidden>
+      <div class="breathe" id="breathe" aria-hidden="true"><img src="bilder/kotten-sover-utan.svg" alt=""></div>
+      <p class="caption" id="breath-text">Nu vilar vi</p>
+      <button class="secondary" id="rest-skip" type="button" aria-label="Klar med vilan">✓ Klar</button>
+    </section>
+
+    <!-- The end of a round: Kotten cheers, what we did, one more time? -->
+    <section class="screen" id="done" hidden>
+      <img class="kotten-cheer" src="bilder/kotten-jublar.svg" alt="Kotten jublar">
+      <div class="collection" id="collection" aria-label="Det du har gjort"></div>
+      <div class="end-buttons">
+        <button class="done-button" id="again" type="button" aria-label="En gång till">↻ En gång till</button>
+        <button class="secondary" id="back" type="button" aria-label="Till början">🏠</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
