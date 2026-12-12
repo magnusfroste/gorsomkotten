@@ -1,21 +1,18 @@
 # Gör som Kotten – rörelselek
 
-A movement game for förskolan (children aged 3–5). Kotten shows and says a movement – jump three
-times, stand on one leg, reach for the ceiling, spin around, crawl like a cat, sneak like a mouse,
-stomp like an elephant, clap five times, touch your toes – and the child does it in the room. The
-child (or the adult) taps **Klar!**. Where it fits Kotten counts aloud with the child (hopp 1, 2, 3).
-A round is five movements and ends calmly: a circle grows and shrinks while Kotten says "andas in …
-och andas ut" three times, then Kotten cheers and asks "en gång till?".
+Rörelselek för förskolan: Kotten visar och säger en rörelse – hoppa, stå på ett ben, smyg som en mus – barnet gör den, och ni räknar tillsammans.
 
-**Kotten säger** is a listening game: do the movement only when Kotten starts with "Kotten säger …",
-otherwise stand still – then tap the picture of what you did ("Jag gjorde det" / "Jag stod still").
-A wrong tap gives a gentle spoken hint, the button wiggles and the right one glows. Six turns a round;
-two of them are tricks, three once a whole round went right at once.
+![Gör som Kotten – rörelselek](https://www.skolappar.org/images/c258ec9d47c0b98d8071d09fe04eb83b.png)
 
-Plain HTML, CSS and JavaScript, built on Skolappar's "grund" starter: `tasks.js` holds the movements
-and rounds, `app.js` the engine. No build step, no packages, no server, no camera, no microphone.
+**Spela:** https://gorsomkotten.skolappar.org · **På Skolappar:** [skolappar.org/app/gorsomkotten](https://www.skolappar.org/app/gorsomkotten) · öppen källkod (MIT)
 
-## Lpfö 18 (no curriculum ids for förskolan; `curriculum.json` is empty)
+## Om appen
+
+Kotten visar en rörelse med en bild och säger den högt – hoppa tre gånger, stå på ett ben, sträck upp armarna, kryp som en katt, stampa som en elefant. Barnet gör rörelsen i rummet, och barnet eller en vuxen trycker på Klar; där det passar räknar Kotten högt med barnet. Fem rörelser blir en runda som slutar lugnt med tre djupa andetag. I leken Kotten säger gör barnet bara rörelsen när Kotten säger ”Kotten säger …”. Inget behöver läsas, och appen använder varken kamera eller mikrofon.
+
+## Läroplanen
+
+Gör som Kotten är gjord för förskolan och utgår från förskolans läroplan, Lpfö 18.
 
 - *Motorik, koordinationsförmåga och kroppsuppfattning* – the movements themselves, balance (one leg),
   big and small movements (elephant and mouse).
@@ -23,6 +20,18 @@ and rounds, `app.js` the engine. No build step, no packages, no server, no camer
 - *Grundläggande egenskaper hos mängder, antal, ordning och talbegrepp* – counting hops, stomps and
   claps together with Kotten (1–5).
 - *Lek* and *att lyssna och följa en instruktion* – "Kotten säger".
+
+## Om Skolappar
+
+Gör som Kotten är en av apparna på [Skolappar](https://www.skolappar.org) – enkla pedagogiska appar som föräldrar bygger för att göra lärande tillgängligt för alla barn. Apparna följer svensk läroplan (Lpfö 18 för förskolan, Lgr22 för grundskolan), är gratis att använda och är öppen källkod. Gör som Kotten körs på [Shipholm](https://shipholm.com), som driftar appar på servrar i EU.
+
+## Kör lokalt
+
+Vanlig HTML, CSS och JavaScript utan byggsteg. Servera mappen med valfri webbserver:
+
+```bash
+python3 -m http.server 8080
+```
 
 ## Content
 
@@ -35,3 +44,13 @@ and rounds, `app.js` the engine. No build step, no packages, no server, no camer
   säger the share right at once), `sound_off`.
 - Saved on the device only (`localStorage`, key `gorsomkotten`): sound on/off, the Kotten säger level
   and the number of rounds played.
+
+## Bygg en egen app
+
+Koppla din AI-agent (Claude, ChatGPT, Cursor med flera) till `https://www.skolappar.org/mcp`. Agenten får byggguiden, färdiga startmallar, maskoten Kotten och kontrollerna, och den skickar in den färdiga appen för granskning.
+
+Appen kan publiceras var som helst med en publik https-adress. [Shipholm](https://shipholm.com) är gjort för det: agenten publicerar i ett steg, varje push till `main` blir en ny version och appen körs i Europa.
+
+## Licens
+
+Koden är öppen källkod under MIT-licensen – se [LICENSE](LICENSE).
